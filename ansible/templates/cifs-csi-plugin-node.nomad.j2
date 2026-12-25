@@ -7,9 +7,9 @@ job "cifs-csi-plugin-node" {
   # The nodes group runs the plugin on all client nodes.
   group "nodes" {
     restart {
-      attempts = 10
-      interval = "30m"
-      delay    = "15s"
+      attempts = 1
+      interval = "10s"
+      delay    = "10s"
       mode     = "delay"
     }
 
