@@ -225,7 +225,7 @@ nomad_plugin_dir: "/opt/nomad/plugins"
 
 ```yaml
 # CSI plugin configuration
-csi_smb_image: "registry.k8s.io/sig-storage/smbplugin:v1.19.1"  # Kubernetes SIG Storage SMB CSI driver
+csi_smb_image: "registry.k8s.io/sig-storage/smbplugin:v1.20.4"  # Kubernetes SIG Storage SMB CSI driver
 csi_plugin_id: "cifs"                                            # Plugin ID used in Nomad (volumes reference this)
 csi_driver_name: "smb.csi.k8s.io"                                # Driver name (from upstream)
 ```
