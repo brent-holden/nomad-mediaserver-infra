@@ -4,16 +4,24 @@ job "cifs-csi-plugin-controller" {
   datacenters = ["{{ consul_datacenter }}"]
   type        = "service"
 
+  update {
+    progress_deadline = "87600h"
+  }
+
   # The controller group runs a single instance of the plugin.
   group "controller" {
+    restart {
+      attempts = 0
+      mode     = "fail"
+    }
+
+    reschedule {
+      delay          = "10s"
+      delay_function = "constant"
+      unlimited      = true
+    }
     count = 1
 
-    restart {
-      attempts = 10
-      interval = "30m"
-      delay    = "15s"
-      mode     = "delay"
-    }
 
     task "plugin" {
       driver = "podman"
